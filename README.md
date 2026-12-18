@@ -104,6 +104,11 @@ npm run build
 ![Habit Tracker Dashboard - Overview](./demo1.png)
 ![Habit Tracker Dashboard - Streaks & Progress](./demo2.png)
 
+### MongoDB storage
+
+![MongoDB Atlas Habit Storage](./demo3.png)
+Habit records persisted in MongoDB Atlas.
+
 ## AI development experience
 
 <!-- Replace this prompt with a short, personal reflection. -->
