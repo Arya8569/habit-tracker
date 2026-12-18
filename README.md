@@ -10,6 +10,8 @@ A lightweight full-stack habit tracker for recording daily routines and seeing p
 - See current and longest streaks and a seven-day completion strip on each habit.
 - Use local calendar dates for daily completions and streak calculations.
 - Receive loading, empty, and server-error feedback in the client.
+- Pair the Create Habit form with the Today's Progress donut chart in a responsive 50/50 desktop grid. The chart uses equal slices per habit, colors completed slices with the exact habit color, and updates its percentage live.
+- Show the global consecutive-day streak in the header with the scoped, animated Uiverse.io `StreakFire` badge. The component retains Admin12121's MIT License attribution.
 
 ## Technologies
 
@@ -100,10 +102,7 @@ npm run build
 ## Screenshots / Demo
 
 ![Habit Tracker Dashboard - Overview](./demo1.png)
-Overview of the habit dashboard and daily progress.
-
-![Habit Tracker Dashboard - Streaks & Controls](./demo2.png)
-Habit streaks, completion history, and habit controls.
+![Habit Tracker Dashboard - Streaks & Progress](./demo2.png)
 
 ## AI development experience
 

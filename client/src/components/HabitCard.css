@@ -1,0 +1,188 @@
+.habit-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--habit-color, var(--accent));
+  border-radius: 15px;
+  background: var(--surface);
+  box-shadow: 0 5px 18px rgb(29 44 38 / 4%);
+}
+
+.habit-card-header,
+.habit-card-title,
+.habit-card-actions,
+.habit-streaks {
+  display: flex;
+  align-items: center;
+}
+
+.habit-card-header {
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.habit-card-title {
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.habit-color-mark {
+  width: 11px;
+  height: 11px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--habit-color, var(--accent));
+}
+
+.habit-card-title h2 {
+  overflow: hidden;
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.habit-category {
+  display: inline-block;
+  margin-top: 0.12rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.habit-card-actions {
+  flex: 0 0 auto;
+  gap: 0.3rem;
+}
+
+.icon-button {
+  padding: 0.35rem 0.45rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.icon-button:not(:disabled):hover {
+  background: var(--surface-muted);
+  color: var(--ink);
+}
+
+.icon-button-danger:not(:disabled):hover {
+  color: var(--danger);
+}
+
+.icon-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.habit-streaks {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.streak-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.streak-badge strong {
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.habit-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.week-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+
+.week-day-dot {
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--border);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.week-day.is-complete .week-day-dot {
+  border-color: var(--habit-color, var(--accent));
+  background: var(--habit-color, var(--accent));
+}
+
+.week-day.is-today .week-day-label {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.week-day.is-today .week-day-dot {
+  outline: 2px solid color-mix(in srgb, var(--habit-color, var(--accent)) 25%, transparent);
+  outline-offset: 2px;
+}
+
+.habit-toggle {
+  min-height: 42px;
+  border: 1px solid var(--habit-color, var(--accent));
+  border-radius: 9px;
+  background: transparent;
+  color: var(--habit-color, var(--accent));
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 680;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.habit-toggle:not(:disabled):hover,
+.habit-toggle.is-complete {
+  background: var(--habit-color, var(--accent));
+  color: #fff;
+}
+
+.habit-toggle:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 440px) {
+  .habit-card {
+    padding: 1rem;
+  }
+
+  .habit-card-header {
+    align-items: flex-start;
+  }
+
+  .habit-card-actions {
+    gap: 0;
+  }
+
+  .icon-button {
+    padding-inline: 0.3rem;
+  }
+}
