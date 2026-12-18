@@ -97,12 +97,13 @@ cd client
 npm run build
 ```
 
-## Screenshots and demo
+## Screenshots / Demo
 
-<!-- Add screenshots and a demo link when they are available. -->
+![Habit Tracker Dashboard - Overview](./demo1.png)
+Overview of the habit dashboard and daily progress.
 
-- **Screenshots:** _Add dashboard and habit-card screenshots here._
-- **Demo:** _Add a hosted demo or short recording link here._
+![Habit Tracker Dashboard - Streaks & Controls](./demo2.png)
+Habit streaks, completion history, and habit controls.
 
 ## AI development experience
 
