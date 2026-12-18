@@ -1,0 +1,129 @@
+# Habit Tracker
+
+A lightweight full-stack habit tracker for recording daily routines and seeing progress over time. Create habits by category and color, mark them complete for a local calendar date, and follow current and longest streaks.
+
+## Features
+
+- Create, edit, and delete habits with a name, category, and color.
+- Toggle a habit's completion for today.
+- View total habits, completions today, and the strongest active streak.
+- See current and longest streaks and a seven-day completion strip on each habit.
+- Use local calendar dates for daily completions and streak calculations.
+- Receive loading, empty, and server-error feedback in the client.
+
+## Technologies
+
+- **Client:** React 19, Vite 8, JavaScript, and plain CSS.
+- **Server:** Node.js, Express 5, and Mongoose 9.
+- **Database:** MongoDB.
+- **Supporting packages:** `cors`, `dotenv`, and `nodemon`.
+
+## Application architecture
+
+| Layer | Location | Responsibility |
+| --- | --- | --- |
+| User interface | `client/src/App.jsx`, `client/src/components/` | Loads and synchronizes habits, displays progress, and handles form and card actions. |
+| Client API | `client/src/api/habits.js` | Sends fetch requests to the habit REST API and reports server errors. |
+| HTTP API | `server/src/server.js`, `server/src/routes/`, `server/src/controllers/` | Configures Express, maps habit endpoints, and handles CRUD/toggle operations. |
+| Domain logic | `server/src/utils/streak.js` | Formats local dates and calculates current and longest streaks. |
+| Persistence | `server/src/models/Habit.js`, `server/src/config/db.js` | Defines the Mongoose Habit schema and connects to MongoDB. |
+
+The API is mounted at `/api/habits` and provides:
+
+| Method | Path | Action |
+| --- | --- | --- |
+| `GET` | `/api/habits` | List habits. |
+| `POST` | `/api/habits` | Create a habit. |
+| `PATCH` | `/api/habits/:id` | Update a habit. |
+| `POST` | `/api/habits/:id/toggle` | Toggle a completion date (omitting `date` uses the server's local today). |
+| `DELETE` | `/api/habits/:id` | Delete a habit. |
+
+## Setup and installation
+
+### Prerequisites
+
+- Node.js and npm (use a Node.js release supported by the installed Vite version).
+- A running MongoDB instance, either local or hosted.
+
+Install dependencies in both app folders:
+
+```sh
+cd server
+npm install
+
+cd ../client
+npm install
+```
+
+Create `server/.env` with a MongoDB connection string. For a local MongoDB instance:
+
+```dotenv
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/habit-tracker
+```
+
+For a hosted database, replace `MONGO_URI` with its connection string and keep credentials out of source control. The server loads environment variables with `dotenv`; start it from the `server` directory.
+
+The client uses `http://localhost:5000/api/habits` by default. To point it elsewhere, create `client/.env`:
+
+```dotenv
+VITE_API_URL=http://localhost:5000/api/habits
+```
+
+`VITE_API_URL` must be the full base URL for the habits API, including `/api/habits`.
+
+## Run the application
+
+Start the backend in one terminal:
+
+```sh
+cd server
+npm run dev
+```
+
+Start the frontend in a second terminal:
+
+```sh
+cd client
+npm run dev
+```
+
+Open the local URL printed by Vite (typically `http://localhost:5173`). The MongoDB server must be reachable before the backend starts.
+
+To create a production client bundle:
+
+```sh
+cd client
+npm run build
+```
+
+## Screenshots and demo
+
+<!-- Add screenshots and a demo link when they are available. -->
+
+- **Screenshots:** _Add dashboard and habit-card screenshots here._
+- **Demo:** _Add a hosted demo or short recording link here._
+
+## AI development experience
+
+<!-- Replace this prompt with a short, personal reflection. -->
+
+_Describe how AI-assisted development supported implementation, debugging, and verification, and which decisions or reviews you handled yourself._
+
+## Code0 task record
+
+| Activity | Task | Implementation Summary | Verification / Test Result | Status / Notes |
+| --- | --- | --- | --- | --- |
+| 1 | DB & Habit Model | Implemented Mongoose connection in `server/src/config/db.js` and timestamped `Habit` schema in `server/src/models/Habit.js` with `YYYY-MM-DD` validation for `completedDates`. | Both planned `node --check` commands passed. | Complete. Note: Unescaped `@` in Atlas passwords required `%40` URL-encoding; Node SRV lookups hit `querySrv ECONNREFUSED` on the host network, so the direct shard `mongodb://` URI (`tls=true&authSource=admin`) was used. |
+| 2 | Streak Engine, Toggle API & Error Middleware | Implemented `server/src/utils/streak.js`, `habitController.js`, `habitRoutes.js`, `errorHandler.js` (CastError/ValidationError -> 400, missing doc -> 404), and `server.js`. Toggle validates `YYYY-MM-DD` and deduplicates `completedDates`. | All five planned `node --check` commands passed; backend started cleanly on port 5000 and connected to MongoDB Atlas. | Complete. Server test script is a placeholder; routes and streak logic were reviewed by inspection. |
+| 3 | Frontend API Client | Implemented `client/src/api/habits.js` with `listHabits`, `createHabit`, `updateHabit`, `toggleHabitDate`, and `deleteHabit` using `VITE_API_URL` (fallback `http://localhost:5000/api/habits`) and server-message errors on non-2xx responses. | From `client/`, `npm run build` succeeded and `npm run lint` exited with code `0`. | Complete. |
+| 4 | React Habit Tracker UI | Implemented `StatsBar.jsx`, `HabitForm.jsx`, `HabitCard.jsx`, and `App.jsx` with loading/empty/error banners, local `YYYY-MM-DD` date helper, 7-day strip, streak badges, and full CRUD + toggle sync. | Verified UI build/lint and live CRUD + reload flow against the Express API and MongoDB Atlas. | Complete. |
+| 5 | Edge-Case Audit & README Draft | Audited `habitController.js`, `streak.js`, and `App.jsx` for edge cases and drafted `README.md` with setup, architecture, run instructions, and placeholders for screenshots/demo and AI development notes. | Checked `server/.env.example` keys (`PORT`, `MONGO_URI`) and populated the finalized Code0 tasks table. | Ready for final secret check and push to `main`. |
+
+## Known limitations
+
+- The application has no authentication or user-specific data isolation.
+- The Express server currently uses permissive CORS; restrict allowed origins before exposing it publicly.
+- The server package's `npm test` command is still a placeholder. A focused Node test file covers date and input edge cases, but database and browser integration tests are not configured.
+- Atlas passwords containing special characters such as `@` must be URL-encoded (e.g., `%40`) in `MONGO_URI` without angle brackets.
+- On networks where Node's DNS resolver returns `querySrv ECONNREFUSED` for `mongodb+srv://`, use the direct `mongodb://` shard connection string template documented in `server/.env.example`.
