@@ -109,21 +109,19 @@ npm run build
 ![MongoDB Atlas Habit Storage](./demo3.png)
 Habit records persisted in MongoDB Atlas.
 
-## AI development experience
+## AI Development Experience
 
-<!-- Replace this prompt with a short, personal reflection. -->
+I used the **Code0 VS Code Extension** throughout this project to scaffold the Express/Mongoose backend, build the React components and CSS layout, run edge-case audits, and draft the initial documentation. I kept the workflow iterative—reviewing Code0's proposed plans before applying changes, running syntax checks (`node --check`), frontend builds/lints (`npm run build`, `npm run lint`), and testing live CRUD and persistence against MongoDB Atlas. I handled the debugging decisions myself when resolving the Atlas password URL-encoding (`%40`) and switching to the direct shard `mongodb://` URI after Node hit `querySrv ECONNREFUSED`, and I defined the custom product logic for the equal-slice daily progress donut chart and global consecutive-day fire streak counter.
 
-_Describe how AI-assisted development supported implementation, debugging, and verification, and which decisions or reviews you handled yourself._
-
-## Code0 task record
+### Code0 Task Record
 
 | Activity | Task | Implementation Summary | Verification / Test Result | Status / Notes |
 | --- | --- | --- | --- | --- |
 | 1 | DB & Habit Model | Implemented Mongoose connection in `server/src/config/db.js` and timestamped `Habit` schema in `server/src/models/Habit.js` with `YYYY-MM-DD` validation for `completedDates`. | Both planned `node --check` commands passed. | Complete. Note: Unescaped `@` in Atlas passwords required `%40` URL-encoding; Node SRV lookups hit `querySrv ECONNREFUSED` on the host network, so the direct shard `mongodb://` URI (`tls=true&authSource=admin`) was used. |
-| 2 | Streak Engine, Toggle API & Error Middleware | Implemented `server/src/utils/streak.js`, `habitController.js`, `habitRoutes.js`, `errorHandler.js` (CastError/ValidationError -> 400, missing doc -> 404), and `server.js`. Toggle validates `YYYY-MM-DD` and deduplicates `completedDates`. | All five planned `node --check` commands passed; backend started cleanly on port 5000 and connected to MongoDB Atlas. | Complete. Server test script is a placeholder; routes and streak logic were reviewed by inspection. |
+| 2 | Streak Engine, Toggle API & Error Middleware | Implemented `server/src/utils/streak.js`, `habitController.js`, `habitRoutes.js`, `errorHandler.js` (`CastError`/`ValidationError` -> 400, missing doc -> 404), and `server.js`. Toggle validates `YYYY-MM-DD` and deduplicates `completedDates`. | All five planned `node --check` commands passed; backend started cleanly on port 5000 and connected to MongoDB Atlas. | Complete. Server test script is a placeholder; routes and streak logic were verified by inspection and live API calls. |
 | 3 | Frontend API Client | Implemented `client/src/api/habits.js` with `listHabits`, `createHabit`, `updateHabit`, `toggleHabitDate`, and `deleteHabit` using `VITE_API_URL` (fallback `http://localhost:5000/api/habits`) and server-message errors on non-2xx responses. | From `client/`, `npm run build` succeeded and `npm run lint` exited with code `0`. | Complete. |
-| 4 | React Habit Tracker UI | Implemented `StatsBar.jsx`, `HabitForm.jsx`, `HabitCard.jsx`, and `App.jsx` with loading/empty/error banners, local `YYYY-MM-DD` date helper, 7-day strip, streak badges, and full CRUD + toggle sync. | Verified UI build/lint and live CRUD + reload flow against the Express API and MongoDB Atlas. | Complete. |
-| 5 | Edge-Case Audit & README Draft | Audited `habitController.js`, `streak.js`, and `App.jsx` for edge cases and drafted `README.md` with setup, architecture, run instructions, and placeholders for screenshots/demo and AI development notes. | Checked `server/.env.example` keys (`PORT`, `MONGO_URI`) and populated the finalized Code0 tasks table. | Ready for final secret check and push to `main`. |
+| 4 | React Habit Tracker UI & Visuals | Implemented `StatsBar.jsx`, `HabitForm.jsx`, `HabitCard.jsx`, `HabitPieChart.jsx` (50/50 grid, equal-slice daily progress in each habit's exact color), `StreakFire.jsx` (scoped Uiverse.io fire badge showing global daily streak), and `App.jsx`. | Verified UI build/lint and live CRUD, toggle, chart, and streak sync across reloads against MongoDB Atlas. | Complete. Uiverse.io MIT license attribution kept in `StreakFire` component and CSS. |
+| 5 | Edge-Case Audit & README Finalization | Audited `habitController.js`, `streak.js`, and `App.jsx` for edge cases; finalized `README.md` with setup, architecture, run instructions, `demo1.png`–`demo3.png` screenshots, AI notes, and known limitations. | Checked `server/.env.example` keys (`PORT`, `MONGO_URI`), verified no `.env` or `node_modules` tracked in Git, and pushed to `main`. | Complete. |
 
 ## Known limitations
 
